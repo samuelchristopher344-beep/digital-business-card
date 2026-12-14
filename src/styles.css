@@ -5,8 +5,8 @@
 
 @theme {
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --radius-card: 1.35rem;
+  --font-display: "Space Grotesk", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.5rem;
 }
 
 :root {
@@ -23,13 +23,13 @@
 /* Used by applyTheme → document.documentElement.dataset.mode */
 [data-mode="dark"],
 .dark {
-  --paper: #12110f;
-  --cream: #1c1a17;
-  --ink: #f6f1e8;
-  --mute: #c4bbb0;
-  --line: #34302a;
-  --accent: #e0c59a;
-  --on-accent: #1a1714;
+  --paper: #05070F;
+  --cream: #0A0E17;
+  --ink: #E2E8F0;
+  --mute: #94A3B8;
+  --line: #1E293B;
+  --accent: #00F0FF;
+  --on-accent: #05070F;
   color-scheme: dark;
 }
 
@@ -90,13 +90,16 @@
   --tw-ring-color: var(--accent);
 }
 @utility shadow-card {
-  box-shadow: 0 24px 50px -32px rgb(22 20 17 / 0.45);
+  box-shadow:
+    0 0 0 1px rgba(0, 240, 255, 0.12),
+    0 25px 50px -12px rgba(0, 0, 0, 0.65),
+    0 0 40px -10px rgba(0, 240, 255, 0.15);
 }
 @utility rounded-card {
   border-radius: var(--radius-card);
 }
 
-/* Card theme colors (applied via data-theme on main) */
+/* ===== Card theme colors ===== */
 [data-theme="brass"] {
   --card-bg: #1c1915;
   --card-fg: #f6f1e8;
@@ -126,11 +129,76 @@
   --accent: #e5e5e5;
 }
 
-.bg-card { background-color: var(--card-bg, #1c1915); }
-.text-card-fg { color: var(--card-fg, #f6f1e8); }
-.text-card-mute { color: var(--card-mute, #d2c8bc); }
-.border-card-line { border-color: var(--card-line, rgb(255 255 255 / 0.14)); }
+/* ===== NEW 3050s Horizon Theme ===== */
+[data-theme="horizon"] {
+  --card-bg: rgba(10, 14, 23, 0.72);
+  --card-fg: #E2E8F0;
+  --card-mute: #94A3B8;
+  --card-line: rgba(0, 240, 255, 0.18);
+  --accent: #00F0FF;
+}
 
+.bg-card {
+  background-color: var(--card-bg, #0A0E17);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.text-card-fg { color: var(--card-fg, #E2E8F0); }
+.text-card-mute { color: var(--card-mute, #94A3B8); }
+.border-card-line { border-color: var(--card-line, rgba(0, 240, 255, 0.18)); }
+
+/* ===== 3050s Card Enhancements ===== */
+.card-rise {
+  position: relative;
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  background: linear-gradient(
+    165deg,
+    rgba(15, 23, 42, 0.75) 0%,
+    rgba(10, 14, 23, 0.85) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(0, 240, 255, 0.08),
+    0 25px 50px -12px rgba(0, 0, 0, 0.7),
+    0 0 60px -15px rgba(0, 240, 255, 0.18);
+}
+
+.card-rise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 240, 255, 0.35),
+    transparent 40%,
+    transparent 60%,
+    rgba(168, 85, 247, 0.2)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Soft ambient glow behind card */
+.card-rise::after {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 240, 255, 0.12) 0%,
+    transparent 70%
+  );
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(20px);
+}
+
+/* ===== Template styles (kept for compatibility) ===== */
 .tpl {
   --tpl-accent: #c6a36e;
   --tpl-bg: #1c1915;
@@ -278,9 +346,17 @@
 .qr-svg svg { width: 100%; height: 100%; display: block; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .card-rise { animation: card-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .card-rise {
+    animation: card-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
 }
 @keyframes card-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
