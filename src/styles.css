@@ -129,7 +129,7 @@
   --accent: #e5e5e5;
 }
 
-/* ===== NEW 3050s Horizon Theme ===== */
+/* ===== 3050s Horizon Theme ===== */
 [data-theme="horizon"] {
   --card-bg: rgba(10, 14, 23, 0.72);
   --card-fg: #E2E8F0;
@@ -147,21 +147,28 @@
 .text-card-mute { color: var(--card-mute, #94A3B8); }
 .border-card-line { border-color: var(--card-line, rgba(0, 240, 255, 0.18)); }
 
-/* ===== 3050s Card Enhancements ===== */
+/* ===== Premium Card + Micro-interactions ===== */
 .card-rise {
   position: relative;
   border: 1px solid rgba(0, 240, 255, 0.22);
   background: linear-gradient(
     165deg,
-    rgba(15, 23, 42, 0.75) 0%,
-    rgba(10, 14, 23, 0.85) 100%
+    rgba(15, 23, 42, 0.78) 0%,
+    rgba(10, 14, 23, 0.88) 100%
   );
   box-shadow:
     0 0 0 1px rgba(0, 240, 255, 0.08),
     0 25px 50px -12px rgba(0, 0, 0, 0.7),
     0 0 60px -15px rgba(0, 240, 255, 0.18);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  will-change: transform;
 }
 
+/* Holographic edge */
 .card-rise::before {
   content: "";
   position: absolute;
@@ -170,32 +177,64 @@
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(0, 240, 255, 0.35),
+    rgba(0, 240, 255, 0.4),
     transparent 40%,
     transparent 60%,
-    rgba(168, 85, 247, 0.2)
+    rgba(168, 85, 247, 0.25)
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  opacity: 0.7;
+  opacity: 0.75;
+  transition: opacity 0.35s ease;
 }
 
-/* Soft ambient glow behind card */
+/* Soft ambient glow */
 .card-rise::after {
   content: "";
   position: absolute;
-  inset: -20px;
+  inset: -24px;
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 240, 255, 0.12) 0%,
+    rgba(0, 240, 255, 0.14) 0%,
     transparent 70%
   );
   z-index: -1;
   pointer-events: none;
-  filter: blur(20px);
+  filter: blur(22px);
+  transition: opacity 0.4s ease;
+}
+
+/* Hover / touch tilt + stronger glow */
+@media (hover: hover) and (pointer: fine) {
+  .card-rise:hover {
+    transform: perspective(900px) rotateX(4deg) rotateY(-3deg) translateY(-4px);
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow:
+      0 0 0 1px rgba(0, 240, 255, 0.2),
+      0 30px 60px -12px rgba(0, 0, 0, 0.75),
+      0 0 80px -10px rgba(0, 240, 255, 0.35);
+  }
+  .card-rise:hover::before {
+    opacity: 1;
+  }
+  .card-rise:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Touch devices: subtle press feedback */
+@media (hover: none) {
+  .card-rise:active {
+    transform: scale(0.985);
+    border-color: rgba(0, 240, 255, 0.4);
+    box-shadow:
+      0 0 0 1px rgba(0, 240, 255, 0.18),
+      0 18px 40px -12px rgba(0, 0, 0, 0.7),
+      0 0 50px -8px rgba(0, 240, 255, 0.28);
+  }
 }
 
 /* ===== Template styles (kept for compatibility) ===== */
